@@ -12,7 +12,7 @@ const FloatingOrb = ({ style }) => (
   />
 );
 
-export default function LoginPage() {
+export default function LoginPage({ onSwitchToSignup }) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
@@ -416,7 +416,7 @@ export default function LoginPage() {
             <div style={styles.footer}>
               <span style={styles.footerText}>
                 No account?{" "}
-                <span style={styles.footerLink}>Request Access</span>
+                <span style={styles.footerLink} onClick={onSwitchToSignup}>Create Account</span>
               </span>
             </div>
           </>

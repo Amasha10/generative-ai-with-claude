@@ -1,17 +1,22 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
-import LoginPage from './LoginPage'
+import { useState } from 'react';
+import LoginPage from './LoginPage';
+import SignupPage from './SignupPage';
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [currentPage, setCurrentPage] = useState('login'); 
+
+  const goToSignup = () => setCurrentPage('signup');
+  const goToLogin = () => setCurrentPage('login');
 
   return (
     <>
-      <LoginPage/>
+      {currentPage === 'login' ? (
+        <LoginPage onSwitchToSignup={goToSignup} />
+      ) : (
+        <SignupPage onSwitchToLogin={goToLogin} />
+      )}
     </>
-  )
+  );
 }
 
-export default App
+export default App;
